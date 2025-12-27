@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: higress-admin-sdk-demo
+
+# Higress 配置
+higress:
+  # 默认实例配置
+  default:
+    kube-config-path: ${HOME}/.kube/config
+    namespace: higress-system
+  # 多实例配置
+  instances:
+    prod:
+      kube-config-path: ${HOME}/.kube/config
+      namespace: higress-prod
+    test:
+      kube-config-path: ${HOME}/.kube/config
+      namespace: higress-test
+    dev:
+      kube-config-path: ${HOME}/.kube/config
+      namespace: higress-dev
+
+logging:
+  level:
+    com.example.higress: DEBUG
+    io.higress: DEBUG
